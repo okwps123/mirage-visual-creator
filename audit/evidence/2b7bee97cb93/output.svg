@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Mirage 自动同步｜流程示意</title>
+  <desc id="desc">三步流程：检测文件变化，等待连续八秒无新变化，然后在有实际变更时提交并推送到 main 分支。非实时运行测试。</desc>
+  <defs>
+    <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#f5eafb"/></linearGradient>
+    <linearGradient id="card" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fffbf9"/></linearGradient>
+    <linearGradient id="fur" x2=".65" y2="1"><stop stop-color="#f7d294"/><stop offset=".52" stop-color="#d58d4d"/><stop offset="1" stop-color="#93543e"/></linearGradient>
+    <linearGradient id="dark" x2=".5" y2="1"><stop stop-color="#513d62"/><stop offset="1" stop-color="#241d36"/></linearGradient>
+    <linearGradient id="violet" x2=".8" y2="1"><stop stop-color="#bd9cfe"/><stop offset="1" stop-color="#7e56ce"/></linearGradient>
+    <linearGradient id="peach" x2=".8" y2="1"><stop stop-color="#ffe1c4"/><stop offset="1" stop-color="#f0a18b"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ffd6b8" stop-opacity=".8"/><stop offset="1" stop-color="#ffd6b8" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="165%"><feDropShadow dx="0" dy="13" stdDeviation="17" flood-color="#624c70" flood-opacity=".12"/></filter>
+    <filter id="smallShadow" x="-25%" y="-25%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#63416e" flood-opacity=".20"/></filter>
+    <style>
+      text{font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;fill:#292037} .title{font-size:65px;font-weight:800;letter-spacing:-2px}.eyebrow{font-size:20px;font-weight:700;letter-spacing:3px}.step{font-size:31px;font-weight:800}.body{font-size:23px;fill:#665b73}.number{font-size:19px;font-weight:800;fill:#8662c0;letter-spacing:2px}.tag{font-size:18px;font-weight:700;fill:#7b569c}.mono{font-family:ui-monospace,Consolas,monospace}
+    </style>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1200v900H0z"/>
+  <ellipse cx="973" cy="197" rx="340" ry="310" fill="url(#halo)"/>
+  <path d="M1171 267c-156 99-224 23-314 107S654 537 506 495" fill="none" stroke="#fff" stroke-width="22" opacity=".45"/>
+  <path d="M0 838Q306 773 620 852T1200 832v68H0" fill="#f0e5f8" opacity=".5"/>
+  <!-- Brand and header -->
+  <g transform="translate(64 47)">
+    <rect width="39" height="39" rx="13" fill="url(#violet)"/>
+    <path d="M9 25 17 11l7 12 5-8 3 10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="54" y="28" font-size="28" font-weight="800" letter-spacing="-1">Mirage</text>
+  </g>
+  <g transform="translate(64 118)">
+    <rect width="154" height="38" rx="19" fill="#eee3fa"/><circle cx="20" cy="19" r="5" fill="#9365d1"/>
+    <text x="34" y="26" class="tag">流程示意</text>
+    <text y="114" class="title">自动同步，三步完成</text>
+    <text y="165" font-size="27" fill="#685b73">从文件变化到 <tspan class="mono" fill="#8055b3" font-weight="700">main</tspan> 分支</text>
+  </g>
+  <!-- Warm sculpted pilot mascot, matched to the reference palette -->
+  <g transform="translate(876 50)">
+    <ellipse cx="143" cy="248" rx="142" ry="19" fill="#73538a" opacity=".13"/>
+    <path d="M87 198C5 244-22 155 16 112c21-23 45-7 47 18 5 47 45 44 47 34" fill="url(#fur)" stroke="#945540" stroke-width="3"/>
+    <path d="M15 161q13 33 43 42" fill="none" stroke="#eed2aa" stroke-width="12" opacity=".45" stroke-linecap="round"/>
+    <ellipse cx="120" cy="188" rx="65" ry="63" fill="url(#fur)"/>
+    <ellipse cx="128" cy="202" rx="42" ry="44" fill="#f7dfb7"/>
+    <circle cx="69" cy="60" r="29" fill="url(#fur)"/><circle cx="69" cy="61" r="16" fill="#aa644d"/><circle cx="184" cy="60" r="29" fill="url(#fur)"/><circle cx="183" cy="60" r="16" fill="#aa644d"/>
+    <ellipse cx="125" cy="110" rx="84" ry="76" fill="url(#fur)"/>
+    <path d="M56 89q-5-56 62-62 61-7 81 43l-5 26q-71-27-138-7" fill="url(#dark)"/>
+    <path d="M59 66q69-39 133 4" fill="none" stroke="#9e7183" stroke-width="9" stroke-linecap="round"/>
+    <g filter="url(#smallShadow)"><rect x="56" y="47" width="61" height="41" rx="16" fill="#432e42"/><rect x="126" y="42" width="62" height="42" rx="16" fill="#432e42"/><rect x="62" y="53" width="49" height="27" rx="11" fill="#b8b1da"/><rect x="132" y="48" width="50" height="29" rx="11" fill="#b8b1da"/><path d="m73 56 13 0-13 16-8-2M143 52h14l-15 19-8-3" fill="#fff" opacity=".65"/><path d="M115 64h13" stroke="#e2b188" stroke-width="7"/></g>
+    <ellipse cx="101" cy="112" rx="8" ry="11" fill="#352536"/><ellipse cx="158" cy="110" rx="8" ry="11" fill="#352536"/>
+    <ellipse cx="108" cy="144" rx="34" ry="25" fill="#f1cc9a"/><ellipse cx="151" cy="140" rx="34" ry="26" fill="#f8deb4"/>
+    <path d="M117 126q13-8 26 0-3 13-13 13t-13-13" fill="#523743"/><path d="M130 140q1 13 14 13" fill="none" stroke="#573846" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="79" cy="136" rx="13" ry="7" fill="#e9a28d" opacity=".7"/><ellipse cx="180" cy="132" rx="12" ry="7" fill="#e9a28d" opacity=".7"/>
+    <path d="M77 203q-19 9-24 32t25 17l32-16M154 220q36-12 55 2 19 19-1 26l-48 2" fill="url(#dark)"/>
+    <g filter="url(#smallShadow)"><path d="M126 171h103q10 0 7 11l-22 58H126z" fill="url(#dark)"/><path d="M107 238h106v11H100q-9-5 7-11" fill="#6e5278"/><path d="m177 191 6 11-6 10-6-10z" fill="#c5aaed"/></g>
+    <path d="M192 152q16-23 34-14 16 12 3 25-19 14-36 12" fill="url(#fur)" stroke="#b87956" stroke-width="2"/>
+    <path d="M236 107v23m-12-12h24" stroke="#925dd3" stroke-width="5" stroke-linecap="round"/>
+    <path d="M31 24v15m-8-7h16" stroke="#e6a88e" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Three cards -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="346" width="343" height="401" rx="34" fill="url(#card)" stroke="#fff" stroke-width="2"/>
+    <rect x="429" y="346" width="342" height="401" rx="34" fill="url(#card)" stroke="#fff" stroke-width="2"/>
+    <rect x="793" y="346" width="343" height="401" rx="34" fill="url(#card)" stroke="#fff" stroke-width="2"/>
+  </g>
+  <g transform="translate(91 374)">
+    <text class="number" y="24">01 / DETECT</text>
+    <rect x="0" y="53" width="289" height="166" rx="22" fill="#f9ecdf"/>
+    <g transform="translate(62 77)" filter="url(#smallShadow)">
+      <path d="M3 37V15q0-12 12-12h49l17 17h66q13 0 13 13v88H3z" fill="#da9b72"/>
+      <rect x="29" y="14" width="104" height="98" rx="11" fill="#fff7f0"/>
+      <path d="M46 42h64M46 58h64M46 74h42" stroke="#dbbac4" stroke-width="6" stroke-linecap="round"/>
+      <path d="M0 53h166l-14 66q-2 9-12 9H15q-12 0-13-11z" fill="url(#peach)"/>
+      <circle cx="133" cy="83" r="29" fill="url(#violet)"/><path d="M121 83h24M133 71v24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <text y="275" class="step">检测文件变化</text>
+    <text y="318" class="body">监控目录中的新增、</text><text y="350" class="body">修改、删除和重命名。</text>
+  </g>
+  <g transform="translate(456 374)">
+    <text class="number" y="24">02 / WAIT</text>
+    <rect x="0" y="53" width="288" height="166" rx="22" fill="#efe5fa"/>
+    <g transform="translate(144 136)" filter="url(#smallShadow)">
+      <circle r="65" fill="url(#violet)"/><circle r="51" fill="#fffafc"/><path d="M0-42a42 42 0 1 1-42 42" fill="none" stroke="#d5b2f3" stroke-width="5" stroke-linecap="round"/><path d="M0-42a42 42 0 0 1 38 25" fill="none" stroke="#915cce" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-20" y="-76" width="40" height="12" rx="5" fill="#8e62cb"/><text x="0" y="13" text-anchor="middle" font-size="38" font-weight="800" fill="#7751b1">8<tspan font-size="20">s</tspan></text>
+    </g>
+    <text y="275" class="step">静默等待 8 秒</text>
+    <text y="318" class="body">连续无新变化才继续；</text><text y="350" class="body">新变化会重置计时。</text>
+  </g>
+  <g transform="translate(820 374)">
+    <text class="number" y="24">03 / SYNC</text>
+    <rect x="0" y="53" width="289" height="166" rx="22" fill="#e8f2e9"/>
+    <g transform="translate(63 91)" filter="url(#smallShadow)">
+      <rect x="0" y="31" width="107" height="96" rx="17" fill="#b4d5c0"/>
+      <rect x="8" y="37" width="91" height="82" rx="13" fill="#eff9f0"/>
+      <path d="M26 66h44M26 84h35" stroke="#6fa48a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M93 94V5m-24 24L93 5l24 24" fill="none" stroke="#538b70" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="100" y="70" width="82" height="48" rx="15" fill="#497f63"/><text x="141" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" class="mono" style="fill:#fff">main</text>
+    </g>
+    <text y="275" class="step">提交并推送</text>
+    <text y="318" class="body">有实际变更时提交，</text><text y="350" class="body">推送到 <tspan class="mono" font-weight="700">origin/main</tspan>。</text>
+  </g>
+  <!-- Link nodes occupy the gutters -->
+  <g fill="#fff" stroke="#e7d9ed" stroke-width="1.5"><circle cx="418" cy="510" r="15"/><circle cx="782" cy="510" r="15"/></g>
+  <g fill="none" stroke="#9a79c8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M415 504l6 6-6 6"/><path d="M779 504l6 6-6 6"/></g>
+  <g transform="translate(64 788)">
+    <rect width="1072" height="65" rx="20" fill="#eee3f5"/>
+    <circle cx="34" cy="32" r="13" fill="#ac8bd5"/><path d="M34 26v8m0 4h.1" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <text x="62" y="40" font-size="21" fill="#665575">根据自动同步脚本绘制，仅为工作流程示意，非实时运行测试。</text>
+    <text x="1045" y="40" text-anchor="end" class="mono" font-size="16" fill="#997cb1">MIRAGE / SYNC</text>
+  </g>
+</svg>

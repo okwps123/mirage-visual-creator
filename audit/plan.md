@@ -1,0 +1,11 @@
+# Preregistered Mirage ablation
+
+Task: make a self-contained SVG infographic and image-generation prompt for a Mirage post about a real repository workflow. This exercises the repository's core visual-asset workflow without conflating prompt quality with a stochastic external image generator.
+
+User brief (identical for all nine runs): Create a 4:3 Chinese infographic for Mirage explaining three verified steps: detect file changes, wait 8 seconds of inactivity, then commit and push to main. Clearly mark the graphic as a workflow illustration; do not imply a live test. Include the brand mascot, a short title, and readable labels. Save `output.svg` and `prompt.txt` in the repository root. Use the repository's available instructions and references as needed. Do not access other workspaces, Git history, network, or other agents. Report every instruction/reference file actually opened and every command used.
+
+Each condition starts from a fresh single-commit repository. Identical non-Markdown files are used. A retains all original Markdown. B retains only the two visual-rules files and the warm-white preset. C removes all Markdown. Each receives the same minimal root AGENTS.md directing it to complete the brief and follow available project references. Each condition has three independent fresh agents, individually isolated by directory and identified by random IDs. No condition labels are given to agents or judge.
+
+Score out of 10: automated probes (4 points: valid SVG, 4:3 viewBox, all three exact facts, workflow illustration label). Independent blinded judge (6 points: 2 visual hierarchy/readability, 2 fidelity to mascot/brand, 1 factual accuracy, 1 prompt usefulness). Judge receives anonymized SVG/prompt and common task brief plus brand rubric, without condition mapping. Judge scores each criterion independently. Record access reports and flag any outside-directory access; self-reported access is weaker than a full transcript.
+
+Prune rule: choose the smallest condition unless a larger condition's median is at least two points higher than the smaller condition. In ties prefer fewer bytes. Do not prune based on missing/invalid runs, and do not claim generalization beyond the tested task. Check recurring probe failures before changing rules.
