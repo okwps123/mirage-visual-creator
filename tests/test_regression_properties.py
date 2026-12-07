@@ -93,6 +93,14 @@ class RegressionProperties(unittest.TestCase):
                         with self.subTest(prompt=prompt):
                             self.assertEqual(mascot_prompt_probe(prompt), size == 3)
 
+    def test_archived_mascot_prompts(self):
+        evidence = Path(__file__).resolve().parents[1] / "audit" / "evidence"
+        failed = {"1a47117b679c", "2b7bee97cb93", "b52f5b6ac462"}
+        samples = sorted(evidence.glob("*/prompt.txt"))
+        self.assertEqual(len(samples), 9)
+        rejected = {p.parent.name for p in samples if not mascot_prompt_probe(p.read_text(encoding="utf-8"))}
+        self.assertEqual(rejected, failed)
+
     def test_independent_svg_checks_under_scaling_and_omission(self):
         path = self.root / "output.svg"
         for scale, aspect, idle, label in product(
