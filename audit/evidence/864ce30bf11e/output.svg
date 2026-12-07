@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Mirage 自动同步｜工作流程示意</title>
+  <desc id="desc">阿搭引导三步工作流：检测文件变更，等待连续八秒无新变更，再提交并推送至 main 分支；不是实时测试。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#FCF9FA"/><stop offset="1" stop-color="#F7EFFB"/></linearGradient>
+    <linearGradient id="purple" x2=".9" y2="1"><stop stop-color="#F3E1FF"/><stop offset="1" stop-color="#C49AF5"/></linearGradient>
+    <linearGradient id="fur" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#C18C62"/><stop offset=".5" stop-color="#985C38"/><stop offset="1" stop-color="#613620"/></linearGradient>
+    <radialGradient id="face"><stop stop-color="#D7A77C"/><stop offset=".75" stop-color="#AC7247"/><stop offset="1" stop-color="#835034"/></radialGradient>
+    <radialGradient id="cream" cx=".35" cy=".3"><stop stop-color="#FFF2D5"/><stop offset="1" stop-color="#DCA778"/></radialGradient>
+    <linearGradient id="lens" x2="1" y2="1"><stop stop-color="#F1D7FF"/><stop offset=".5" stop-color="#A64BFF"/><stop offset="1" stop-color="#61358C"/></linearGradient>
+    <linearGradient id="jacket" x2=".8" y2="1"><stop stop-color="#FFFDFC"/><stop offset="1" stop-color="#C9C5D0"/></linearGradient>
+    <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#FFBC69"/><stop offset="1" stop-color="#F67716"/></linearGradient>
+    <linearGradient id="line" x2="1" y2="0"><stop stop-color="#FF861F"/><stop offset="1" stop-color="#A64BFF"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-35%" width="160%" height="190%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#67455E" flood-opacity=".11"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+    <style>
+      text{font-family:'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif;fill:#20212A} .body{font-size:24px;fill:#5B5564;font-weight:500} .label{font-size:35px;font-weight:800} .micro{font-size:18px;letter-spacing:2px;font-weight:700;fill:#756683} .number{font-family:Arial,sans-serif;font-size:20px;letter-spacing:1px;font-weight:700;fill:#6A5D76}
+    </style>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <path d="M0 410 Q120 263 256 349 T475 454 V826 H0Z" fill="#E7D1FF" opacity=".37"/>
+  <path d="M42 795 Q210 730 378 803 T715 815 T1154 828" fill="none" stroke="url(#line)" stroke-width="3" opacity=".72"/>
+  <circle cx="1118" cy="93" r="84" fill="#E7D1FF" opacity=".42"/>
+  <g transform="translate(56 55)">
+    <text x="0" y="22" font-size="28" font-weight="850" font-family="Arial,sans-serif" letter-spacing="-.9">Mirage</text>
+    <rect x="111" y="0" width="2" height="29" rx="1" fill="#C9C5D0"/>
+    <text x="130" y="22" font-size="20" fill="#756683" font-weight="600">阿搭 · 自动同步</text>
+  </g>
+  <g transform="translate(948 56)"><rect width="195" height="38" rx="19" fill="#FFF" stroke="#D7C5E5"/><circle cx="20" cy="19" r="5" fill="#A64BFF"/><text x="34" y="25" font-size="17" font-weight="650" fill="#594566">工作流程示意</text></g>
+  <text x="56" y="184" font-size="75" letter-spacing="-3" font-weight="900">自动同步<tspan fill="#A64BFF">三步走</tspan></text>
+  <text x="60" y="227" font-size="27" fill="#5B5564" font-weight="500">从文件变更到 main 分支，一条清晰的同步路径。</text>
+  <!-- A-Da, a dimensional vector interpretation of the supplied visual direction. -->
+  <g transform="translate(42 268)">
+    <rect x="0" y="0" width="351" height="496" rx="38" fill="#FFFFFF" fill-opacity=".62" stroke="#F0DBFC"/>
+    <path d="M33 274Q-12 151 94 95Q214 22 320 108L320 396Q208 444 67 388Z" fill="url(#purple)" opacity=".55"/>
+    <ellipse cx="179" cy="411" rx="143" ry="27" fill="#77506D" opacity=".16" filter="url(#soft)"/>
+    <!-- tail -->
+    <path d="M95 305Q48 268 18 302Q-4 343 41 391Q65 409 106 400L144 340Z" fill="#734830" stroke="#56311F" stroke-width="2"/>
+    <g stroke="#C68D61" stroke-width="2" opacity=".48" fill="none"><path d="M36 292L116 382M20 315L92 402M16 350L64 399M58 283L127 360M103 307L33 372M120 332L51 391M81 287L17 337"/></g>
+    <!-- body and paws -->
+    <path d="M95 281Q110 246 177 245Q252 247 265 296L269 369Q232 398 177 394Q112 396 82 365Z" fill="url(#jacket)" stroke="#A69BAA" stroke-width="2"/>
+    <path d="M144 265L176 300L211 263L238 386H120Z" fill="#38323D"/>
+    <path d="M120 268L140 279L130 365L109 364ZM240 270L222 279L232 364L252 362Z" fill="url(#orange)"/>
+    <path d="M146 307Q172 319 202 307L199 356H146Z" fill="#514658"/><rect x="153" y="314" width="38" height="34" rx="8" fill="#F8F1F8"/><text x="161" y="339" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#FF861F">M</text>
+    <ellipse cx="102" cy="390" rx="51" ry="25" fill="url(#fur)"/><ellipse cx="236" cy="397" rx="52" ry="24" fill="url(#fur)"/>
+    <path d="M82 279Q48 310 60 348Q69 366 106 351L116 326Q83 330 82 279Z" fill="url(#jacket)" stroke="#A69BAA" stroke-width="2"/>
+    <ellipse cx="102" cy="346" rx="23" ry="19" fill="url(#fur)" transform="rotate(-20 102 346)"/>
+    <!-- ear and head -->
+    <ellipse cx="80" cy="143" rx="36" ry="39" fill="url(#fur)" transform="rotate(-26 80 143)"/><ellipse cx="78" cy="144" rx="23" ry="27" fill="#C08973"/>
+    <ellipse cx="263" cy="139" rx="35" ry="37" fill="url(#fur)" transform="rotate(28 263 139)"/><ellipse cx="266" cy="144" rx="21" ry="25" fill="#C08973"/>
+    <path d="M67 177Q61 126 101 96Q130 68 153 75Q160 57 177 80Q196 64 207 83Q259 91 280 139Q296 175 267 226Q252 264 177 273Q107 274 83 233Q63 215 67 177Z" fill="url(#face)" stroke="#885131" stroke-width="2"/>
+    <path d="M91 178Q78 200 103 234Q124 258 169 265Q224 273 258 238Q284 213 260 182Q225 197 205 186Q164 176 139 190Q107 201 91 178Z" fill="url(#cream)"/>
+    <!-- top-mounted purple goggles -->
+    <path d="M80 122Q95 79 153 80Q196 76 250 93L276 127" fill="none" stroke="#50414B" stroke-width="16" stroke-linecap="round"/>
+    <g stroke="#4C3E51" stroke-width="6" fill="url(#lens)"><rect x="99" y="83" width="69" height="41" rx="16" transform="rotate(-9 132 103)"/><rect x="177" y="83" width="70" height="41" rx="16" transform="rotate(10 212 103)"/></g>
+    <path d="M111 91L124 116M189 89L202 117" stroke="#fff" stroke-width="6" opacity=".48" stroke-linecap="round"/>
+    <rect x="258" y="112" width="25" height="30" rx="7" fill="url(#orange)" transform="rotate(-10 270 127)" stroke="#A95A20" stroke-width="2"/>
+    <path d="M107 150Q124 137 143 150M205 150Q226 138 243 152" fill="none" stroke="#684029" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#FFF6E4"><ellipse cx="131" cy="174" rx="24" ry="28"/><ellipse cx="224" cy="173" rx="24" ry="28"/></g>
+    <g fill="#56301F"><ellipse cx="137" cy="175" rx="15" ry="21"/><ellipse cx="220" cy="174" rx="15" ry="21"/></g><g fill="#FFF"><circle cx="132" cy="167" r="6"/><circle cx="215" cy="166" r="6"/></g>
+    <!-- broad nose and beaver teeth -->
+    <ellipse cx="147" cy="211" rx="41" ry="29" fill="url(#cream)"/><ellipse cx="202" cy="211" rx="41" ry="29" fill="url(#cream)"/>
+    <path d="M152 194Q177 183 200 197L195 207Q178 220 159 207Z" fill="#4B2823"/><ellipse cx="172" cy="196" rx="9" ry="3" fill="#B4846F"/>
+    <path d="M144 229Q176 249 209 228" fill="#593322" stroke="#593322" stroke-width="4" stroke-linecap="round"/>
+    <rect x="160" y="226" width="16" height="24" rx="4" fill="#FFF9E9"/><rect x="178" y="226" width="16" height="24" rx="4" fill="#FFF9E9"/>
+    <path d="M248 286Q278 266 293 232L313 247Q304 302 270 328Z" fill="url(#jacket)" stroke="#A69BAA" stroke-width="2"/><ellipse cx="303" cy="228" rx="20" ry="26" fill="url(#fur)" transform="rotate(28 303 228)"/><path d="M305 219L322 192Q329 184 334 193Q336 201 318 231" stroke="#A9744B" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <text x="176" y="469" text-anchor="middle" font-size="22" font-weight="800">阿搭 · 流程领航员</text>
+  </g>
+  <!-- step sequence -->
+  <g transform="translate(422 268)">
+    <path d="M57 67V428" fill="none" stroke="#D7BCF1" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 13"/>
+    <g filter="url(#shadow)">
+      <rect x="0" y="0" width="718" height="141" rx="30" fill="#FFFFFF"/>
+      <rect x="0" y="177" width="718" height="141" rx="30" fill="#FFFFFF"/>
+      <rect x="0" y="354" width="718" height="141" rx="30" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(26 29)"><rect width="84" height="84" rx="23" fill="#FFF1E2"/><g fill="none" stroke="#F47B19" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"><path d="M25 17H47L60 30V67H25Z M46 18V31H59 M33 42H50 M33 51H46"/><path d="M65 41L70 36M67 51H75M64 59L69 64"/></g></g>
+    <text class="micro" x="138" y="35">STEP 01</text><text class="label" x="138" y="82">检测文件变更</text><text class="body" x="138" y="117">监听文件创建、修改、删除或重命名</text>
+    <g transform="translate(26 206)"><rect width="84" height="84" rx="23" fill="#F1E5FF"/><g fill="none" stroke="#9746DD" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="46" r="23"/><path d="M42 46V32M42 46L53 51M35 15H49M42 15V23M58 26L64 20"/></g></g>
+    <text class="micro" x="138" y="212">STEP 02</text><text class="label" x="138" y="259">等待 <tspan fill="#9746DD">8 秒</tspan>静默期</text><text class="body" x="138" y="294">若有新变更，重新计时</text>
+    <g transform="translate(26 383)"><rect width="84" height="84" rx="23" fill="#FFF1E2"/><g fill="none" stroke="#F47B19" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="21" r="6"/><circle cx="27" cy="63" r="6"/><circle cx="57" cy="35" r="6"/><path d="M27 27V57M57 41Q57 54 27 52M48 17H68M61 10L68 17L61 24"/></g></g>
+    <text class="micro" x="138" y="389">STEP 03</text><text class="label" x="138" y="436">提交并推送至 <tspan fill="#F47B19" font-family="Arial,sans-serif" font-weight="800">main</tspan></text><text class="body" x="138" y="471">存在待提交变更时，执行 commit 和 push</text>
+    <g transform="translate(57 159)" fill="#A64BFF"><path d="M-8-5L0 4L8-5L8 2L0 11L-8 2Z"/></g><g transform="translate(57 336)" fill="#A64BFF"><path d="M-8-5L0 4L8-5L8 2L0 11L-8 2Z"/></g>
+  </g>
+  <text x="58" y="846" font-size="20" font-weight="600" fill="#756683">基于自动同步脚本逻辑 · 非实时测试结果</text>
+  <text x="1142" y="846" font-size="18" font-weight="600" fill="#756683" text-anchor="end" font-family="Arial,sans-serif">Mirage / AUTO SYNC</text>
+</svg>
