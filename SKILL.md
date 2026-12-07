@@ -5,7 +5,7 @@ description: "为 Mirage 的 AI 实测与自动化搭建内容创作统一视觉
 
 # Mirage 阿搭视觉创作
 
-创作时读取 [视觉规范](references/visual-rules.md) 和 [暖白科技 3D 预设](references/style-presets/warm-white-tech-3d.md)，按用途调整构图。角色身份母版及待导入资料见 [导入状态](IMPORT_STATUS.md)。如母版缺失，将角色标记为候选。
+先读 [角色与品牌视觉规范](references/visual-rules.md)。AI 工具实测封面、电影工坊和纪实感工作场景采用 [电影工坊预设](references/style-presets/cinematic-workshop.md)。品牌介绍和轻量信息图采用 [暖白科技 3D 预设](references/style-presets/warm-white-tech-3d.md)。用户指定的风格优先。对外品牌字标为 **MIRΛGE 404**。角色身份母版及待导入资料见 [导入状态](IMPORT_STATUS.md)。
 
 Mirage 聚焦电脑 × Android 的真实 AI 实测与自动化搭建。仅使用已核实的步骤和结果，明确标记流程示意、未验证事项及候选资产。准确图表使用可编辑排版，检查实际渲染结果。
 
