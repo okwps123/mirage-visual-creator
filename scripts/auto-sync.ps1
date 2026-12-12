@@ -54,6 +54,7 @@ function Sync-Once {
     else{Send-PendingSync}
   }
   if(!$Preview){$targetHash=Get-PushTargetHash}
+  $verified=@{}
   $changed=New-Object 'System.Collections.Generic.List[string]'
   $exclude=@('.git','.github','node_modules','.venv','venv','__pycache__','.cache','secrets','secret','credentials')
   Get-ChildItem -LiteralPath $SourcePath -File -Recurse -Force | ForEach-Object {
@@ -78,13 +79,27 @@ function Sync-Once {
     if(Test-Path -LiteralPath $dest -PathType Leaf){
       if((Get-FileHash -LiteralPath $_.FullName).Hash -eq (Get-FileHash -LiteralPath $dest).Hash){return}
     }
+    if($_.Extension -match '^\.(jpe?g|png|gif|webp)$'){
+      $pythonExe=if($env:MIRAGE_PYTHON){$env:MIRAGE_PYTHON}else{'python'}
+      $digest=& $pythonExe -I (Join-Path $PSScriptRoot 'verify-image.py') $_.FullName
+      if($LASTEXITCODE -ne 0 -or $digest -notmatch '^[0-9a-f]{64}$'){
+        throw "Image preflight failed: $rel. Check the file and Pillow installation."
+      }
+      $verified[$rel]=$digest
+    }
     $changed.Add($rel)
-    if($Preview){Write-Output $rel;return}
+  }
+  # Complete preflight for the entire batch before writing any working files.
+  if($Preview){foreach($rel in $changed){Write-Output $rel};return}
+  foreach($rel in $changed){
+    $dest=Join-Path $RepoPath $rel
     $dir=Split-Path -Parent $dest
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
-    Copy-Item -LiteralPath $_.FullName -Destination $dest -Force
+    Copy-Item -LiteralPath (Join-Path $SourcePath $rel) -Destination $dest -Force
+    if($verified.ContainsKey($rel) -and (Get-FileHash -LiteralPath $dest).Hash -ne $verified[$rel]){
+      throw "Image changed during sync: $rel. Inspect the working tree."
+    }
   }
-  if($Preview){return}
   if(!$changed.Count){Log 'No changes';return}
   foreach($path in $changed){
     & git --literal-pathspecs -C $RepoPath add -- $path

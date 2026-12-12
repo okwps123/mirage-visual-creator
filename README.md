@@ -64,3 +64,11 @@ C:\Users\<当前用户>\source\mirage-visual-creator
 脚本提交后在本地 `.git/mirage-pending-push` 记录提交编号和推送地址摘要。若推送失败，再次运行会先重试同一提交。监听模式每 60 秒重试，`-Preview` 只提示。工作区不干净、HEAD 或推送地址有变化时会停止推送，请检查 `git status -sb` 和远端配置。远端出现分叉时请先人工核对，脚本不会强推。
 
 该机制仅恢复新脚本记录的提交。若已手动完成同步，请先确认远端包含该提交，再清理对应的本地记录。
+
+### 同步图片前的检查
+
+新增或变更的 JPEG、PNG、WebP、GIF 需要 Python 3 和 Pillow。建议在独立虚拟环境安装 `python -m pip install Pillow`，再将 `MIRAGE_PYTHON` 指向该环境的 python.exe。默认调用 PATH 中的 python，使用隔离模式，不加载用户站点包。仅同步文字时无需 Pillow。
+
+预览和实际同步都会检查扩展名、完整解码和每一帧。单个文件最多 1000 帧且总帧像素不超过 2 亿，另受 Pillow 自身限制。发现无效图片时该批次不会开始复制。复制后再次比较 SHA-256，如源文件中途变化会停止提交，请检查工作区。已存在且未变化的旧图不自动复查或修复。
+
+单独检查图片可运行 `python -I scripts/verify-image.py path/to/image.jpg`，通过后输出 SHA-256。测试脚本只使用临时本地仓库，模拟损坏图片时预期会看到一次失败提示。

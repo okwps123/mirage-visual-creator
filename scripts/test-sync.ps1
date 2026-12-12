@@ -47,6 +47,27 @@ try {
     throw 'Retry did not publish the original pending commit'
   }
   Write-Output 'Rejected push, preview, target change and retry checks passed'
+  $bad=Join-Path $source 'z-broken.jpg'
+  $sibling=Join-Path $source 'a-unrelated.md'
+  'new file' | Set-Content $sibling
+  [IO.File]::WriteAllBytes($bad,[byte[]](255,216,255,217))
+  try {
+    & $scriptPath $source $repo
+    throw 'Corrupt JPEG accepted'
+  } catch {
+    if($_.Exception.Message -notlike '*Image preflight failed*'){throw}
+  }
+  if((git -C $repo status --porcelain) -or (git -C $remote rev-parse main) -ne $waiting){
+    throw 'Invalid batch caused partial changes'
+  }
+  Remove-Item -LiteralPath $bad
+  $valid=Join-Path $source 'valid.png'
+  $pythonExe=if($env:MIRAGE_PYTHON){$env:MIRAGE_PYTHON}else{'python'}
+  & $pythonExe -I -c "import sys; from PIL import Image; Image.new('RGB',(2,2)).save(sys.argv[1])" $valid
+  if($LASTEXITCODE -ne 0){throw 'Cannot create PNG fixture'}
+  & $scriptPath $source $repo
+  if((git -C $remote ls-tree --name-only main) -notcontains 'valid.png'){throw 'PNG not pushed'}
+  Write-Output 'Image preflight, clean rejection and valid PNG recovery passed'
   'local' | Set-Content (Join-Path $repo 'cover.md')
   try { & $scriptPath $source $repo; throw 'Dirty tree accepted' }
   catch { if($_.Exception.Message -notlike '*clean working tree*'){throw} }
