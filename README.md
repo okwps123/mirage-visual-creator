@@ -72,3 +72,5 @@ C:\Users\<当前用户>\source\mirage-visual-creator
 预览和实际同步都会检查扩展名、完整解码和每一帧。单个文件最多 1000 帧且总帧像素不超过 2 亿，另受 Pillow 自身限制。发现无效图片时该批次不会开始复制。复制后再次比较 SHA-256，如源文件中途变化会停止提交，请检查工作区。已存在且未变化的旧图不自动复查或修复。
 
 单独检查图片可运行 `python -I scripts/verify-image.py path/to/image.jpg`，通过后输出 SHA-256。测试脚本只使用临时本地仓库，模拟损坏图片时预期会看到一次失败提示。
+
+图片按路径长度分批交给同一个 Python 进程，减少重复启动。直接使用 `python -I scripts/verify-image.py first.png "second cover.jpg"` 可按输入顺序获得每张图的哈希。若命令退出码非零，请丢弃该批已输出的哈希，检查错误对应的文件。

@@ -79,15 +79,32 @@ function Sync-Once {
     if(Test-Path -LiteralPath $dest -PathType Leaf){
       if((Get-FileHash -LiteralPath $_.FullName).Hash -eq (Get-FileHash -LiteralPath $dest).Hash){return}
     }
-    if($_.Extension -match '^\.(jpe?g|png|gif|webp)$'){
-      $pythonExe=if($env:MIRAGE_PYTHON){$env:MIRAGE_PYTHON}else{'python'}
-      $digest=& $pythonExe -I (Join-Path $PSScriptRoot 'verify-image.py') $_.FullName
-      if($LASTEXITCODE -ne 0 -or $digest -notmatch '^[0-9a-f]{64}$'){
-        throw "Image preflight failed: $rel. Check the file and Pillow installation."
-      }
-      $verified[$rel]=$digest
-    }
     $changed.Add($rel)
+  }
+  # Amortize Python startup without exceeding the Windows command line limit.
+  $images=@($changed | Where-Object {$_ -match '\.(jpe?g|png|gif|webp)$'})
+  $pythonExe=if($env:MIRAGE_PYTHON){$env:MIRAGE_PYTHON}else{'python'}
+  for($start=0;$start -lt $images.Count;$start=$end){
+    $paths=New-Object 'System.Collections.Generic.List[string]'
+    $length=0
+    $end=$start
+    while($end -lt $images.Count){
+      $full=Join-Path $SourcePath $images[$end]
+      if($paths.Count -and ($length+$full.Length -gt 16000)){break}
+      $paths.Add($full)
+      $length+=$full.Length+3
+      $end++
+    }
+    $batch=$paths.ToArray()
+    $digests=@(& $pythonExe -I (Join-Path $PSScriptRoot 'verify-image.py') @batch)
+    if($LASTEXITCODE -ne 0 -or $digests.Count -ne $batch.Count){
+      $failed=$images[$start+[Math]::Min($digests.Count,$batch.Count-1)]
+      throw "Image preflight failed: $failed. Check the file and Pillow installation."
+    }
+    for($i=0;$i -lt $digests.Count;$i++){
+      if($digests[$i] -notmatch '^[0-9a-f]{64}$'){throw 'Invalid image checksum'}
+      $verified[$images[$start+$i]]=$digests[$i]
+    }
   }
   # Complete preflight for the entire batch before writing any working files.
   if($Preview){foreach($rel in $changed){Write-Output $rel};return}

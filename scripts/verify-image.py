@@ -32,9 +32,12 @@ def check(path):
 
 
 if __name__ == "__main__":
-    try:
-        print(check(Path(sys.argv[1])))
-    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError,
-            Image.DecompressionBombWarning) as error:
-        print(f"Invalid image: {error}", file=sys.stderr)
-        sys.exit(1)
+    if len(sys.argv) < 2:
+        sys.exit("Usage: verify-image.py IMAGE [IMAGE ...]")
+    for index, name in enumerate(sys.argv[1:], 1):
+        try:
+            print(check(Path(name)))
+        except (OSError, EOFError, KeyError, ValueError, SyntaxError, Image.DecompressionBombError,
+                Image.DecompressionBombWarning) as error:
+            print(f"Invalid image #{index}: {error}", file=sys.stderr)
+            sys.exit(1)

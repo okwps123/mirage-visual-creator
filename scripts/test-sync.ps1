@@ -65,6 +65,12 @@ try {
   $pythonExe=if($env:MIRAGE_PYTHON){$env:MIRAGE_PYTHON}else{'python'}
   & $pythonExe -I -c "import sys; from PIL import Image; Image.new('RGB',(2,2)).save(sys.argv[1])" $valid
   if($LASTEXITCODE -ne 0){throw 'Cannot create PNG fixture'}
+  $more=Join-Path $source 'another cover.png'
+  Copy-Item -LiteralPath $valid -Destination $more
+  $batchPlan=@(& $scriptPath $source $repo -Preview)
+  if($batchPlan -notcontains 'another cover.png' -or $batchPlan -notcontains 'valid.png'){
+    throw 'Batch preview missing images'
+  }
   & $scriptPath $source $repo
   if((git -C $remote ls-tree --name-only main) -notcontains 'valid.png'){throw 'PNG not pushed'}
   Write-Output 'Image preflight, clean rejection and valid PNG recovery passed'
