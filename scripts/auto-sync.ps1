@@ -13,6 +13,31 @@ $logDir=Join-Path $env:LOCALAPPDATA 'MirageAutoSync'
 $log=Join-Path $logDir 'sync.log'
 if(!$Preview){New-Item -ItemType Directory -Force -Path $logDir | Out-Null}
 function Log([string]$m){Add-Content -LiteralPath $log -Value "$(Get-Date -Format s) $m" -Encoding UTF8}
+$marker=Join-Path $RepoPath '.git\mirage-pending-push'
+function Get-SyncHead {
+  $sha=& git -C $RepoPath rev-parse --verify HEAD
+  if($LASTEXITCODE -ne 0 -or !$sha){throw 'Cannot read HEAD'}
+  return $sha
+}
+function Get-PushTargetHash {
+  $urls=@(& git -C $RepoPath remote get-url --push --all origin)
+  if($LASTEXITCODE -ne 0 -or $urls.Count -ne 1){throw 'Expected one push URL for origin'}
+  $hash=[Security.Cryptography.SHA256]::Create()
+  try{
+    return [Convert]::ToBase64String($hash.ComputeHash([Text.Encoding]::UTF8.GetBytes($urls[0])))
+  }finally{$hash.Dispose()}
+}
+function Send-PendingSync {
+  $record=Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json
+  $sha=Get-SyncHead
+  if($record.commit -cne $sha -or $record.target -cne (Get-PushTargetHash)){
+    throw 'Pending sync differs from HEAD or origin. Inspect before retrying.'
+  }
+  & git -C $RepoPath push origin ($sha+':refs/heads/main')
+  if($LASTEXITCODE -ne 0){throw 'git push failed; pending commit retained'}
+  Remove-Item -LiteralPath $marker -Force
+  Log "Pushed $sha to origin/main"
+}
 function Sync-Once {
   if(!(Test-Path -LiteralPath $SourcePath -PathType Container)){throw "Source folder not found: $SourcePath"}
   if(!(Test-Path -LiteralPath (Join-Path $RepoPath '.git'))){throw "Not a Git repository: $RepoPath"}
@@ -24,6 +49,11 @@ function Sync-Once {
   if($LASTEXITCODE -ne 0 -or $branch -ne 'main'){throw 'Expected main branch'}
   $status=& git -C $RepoPath status --porcelain --untracked-files=normal
   if($LASTEXITCODE -ne 0 -or $status){throw 'Sync requires a clean working tree and index'}
+  if(Test-Path -LiteralPath $marker){
+    if($Preview){Write-Warning 'Pending push will not be retried in preview'}
+    else{Send-PendingSync}
+  }
+  if(!$Preview){$targetHash=Get-PushTargetHash}
   $changed=New-Object 'System.Collections.Generic.List[string]'
   $exclude=@('.git','.github','node_modules','.venv','venv','__pycache__','.cache','secrets','secret','credentials')
   Get-ChildItem -LiteralPath $SourcePath -File -Recurse -Force | ForEach-Object {
@@ -65,27 +95,34 @@ function Sync-Once {
   if($LASTEXITCODE -ne 1){throw 'git diff failed'}
   & git -C $RepoPath commit -m ("chore(sync): update Mirage Skill " + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
   if($LASTEXITCODE -ne 0){throw 'git commit failed'}
-  & git -C $RepoPath push origin HEAD:main
-  if($LASTEXITCODE -ne 0){throw 'git push failed'}
-  Log 'Committed and pushed to origin/main'
+  @{commit=(Get-SyncHead);target=$targetHash} | ConvertTo-Json -Compress |
+    Set-Content -LiteralPath $marker -Encoding Ascii
+  Send-PendingSync
 }
 if(!$Watch){Sync-Once;exit 0}
-Sync-Once
 $w=New-Object IO.FileSystemWatcher $SourcePath
 $w.IncludeSubdirectories=$true
 $w.NotifyFilter=[IO.NotifyFilters]::FileName -bor [IO.NotifyFilters]::DirectoryName -bor [IO.NotifyFilters]::LastWrite -bor [IO.NotifyFilters]::Size
 $w.EnableRaisingEvents=$true
 foreach($e in @('Changed','Created','Deleted','Renamed')){Register-ObjectEvent $w $e -SourceIdentifier "Mirage_$e" | Out-Null}
-$pending=$false
+$pending=$true
+$delay=0
 $last=Get-Date
 Log "Watcher started: $SourcePath"
 try{
   while($true){
     $ev=Wait-Event -Timeout 2
-    if($ev -and $ev.SourceIdentifier -like 'Mirage_*'){Remove-Event -EventIdentifier $ev.EventIdentifier -ErrorAction SilentlyContinue;$pending=$true;$last=Get-Date}
-    if($pending -and ((Get-Date)-$last).TotalSeconds -ge $DebounceSeconds){
-      try{Sync-Once}catch{Log ("Sync error: "+$_.Exception.Message)}
-      $pending=$false
+    if($ev -and $ev.SourceIdentifier -like 'Mirage_*'){Remove-Event -EventIdentifier $ev.EventIdentifier -ErrorAction SilentlyContinue;$pending=$true;$delay=$DebounceSeconds;$last=Get-Date}
+    if($pending -and ((Get-Date)-$last).TotalSeconds -ge $delay){
+      try{
+        Sync-Once
+        $pending=$false
+      }catch{
+        Log ("Sync error: "+$_.Exception.Message)
+        $pending=Test-Path -LiteralPath $marker
+        $delay=60
+        $last=Get-Date
+      }
     }
   }
 }finally{

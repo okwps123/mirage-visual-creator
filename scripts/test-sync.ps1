@@ -27,6 +27,26 @@ try {
   $before=git -C $repo rev-parse HEAD
   & $scriptPath $source $repo
   if((git -C $repo rev-parse HEAD) -ne $before){throw 'Unexpected commit'}
+  $lock=Join-Path $remote 'refs\heads\main.lock'
+  $marker=Join-Path $repo '.git\mirage-pending-push'
+  'test' | Set-Content $lock
+  'updated' | Set-Content (Join-Path $source 'cover.md')
+  try { & $scriptPath $source $repo; throw 'Expected rejected push' }
+  catch { if($_.Exception.Message -notlike '*pending commit retained*'){throw} }
+  finally { Remove-Item -LiteralPath $lock }
+  $waiting=git -C $repo rev-parse HEAD
+  if(!(Test-Path $marker) -or $waiting -eq $before){throw 'Missing pending record'}
+  & $scriptPath $source $repo -Preview
+  if((git -C $remote rev-parse main) -ne $before){throw 'Preview retried a push'}
+  git -C $repo remote set-url origin (Join-Path $root 'other.git')
+  try { & $scriptPath $source $repo; throw 'Accepted a different origin' }
+  catch { if($_.Exception.Message -notlike '*differs from HEAD or origin*'){throw} }
+  git -C $repo remote set-url origin $remote
+  & $scriptPath $source $repo
+  if((git -C $remote rev-parse main) -ne $waiting -or (Test-Path $marker)){
+    throw 'Retry did not publish the original pending commit'
+  }
+  Write-Output 'Rejected push, preview, target change and retry checks passed'
   'local' | Set-Content (Join-Path $repo 'cover.md')
   try { & $scriptPath $source $repo; throw 'Dirty tree accepted' }
   catch { if($_.Exception.Message -notlike '*clean working tree*'){throw} }

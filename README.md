@@ -58,3 +58,9 @@ C:\Users\<当前用户>\source\mirage-visual-creator
 在 Windows 上执行 `.\scripts\auto-sync.ps1 -SourcePath D:\Skill -RepoPath D:\Mirage -Preview`，仅列出待复制的相对路径。核对后去掉 `-Preview` 才会提交并推送到 origin/main。请使用独立、干净的 main 工作副本，先确认 origin 地址和源文件内容。过滤规则无法识别普通文档中写入的隐私信息。
 
 同步跳过相同内容和 Git 忽略的文件，不同步删除操作。存在本地改动时会停止，复制中断后请检查 `git status`，推送失败后用 `git status -sb` 核对未推送提交。运行 `.\scripts\test-sync.ps1` 通过临时本地仓库测试，无需连接 GitHub。
+
+### 网络中断后恢复
+
+脚本提交后在本地 `.git/mirage-pending-push` 记录提交编号和推送地址摘要。若推送失败，再次运行会先重试同一提交。监听模式每 60 秒重试，`-Preview` 只提示。工作区不干净、HEAD 或推送地址有变化时会停止推送，请检查 `git status -sb` 和远端配置。远端出现分叉时请先人工核对，脚本不会强推。
+
+该机制仅恢复新脚本记录的提交。若已手动完成同步，请先确认远端包含该提交，再清理对应的本地记录。
