@@ -3,6 +3,9 @@
 > 当前默认视觉方向：**暖白科技 3D 品牌风格（Warm White Tech 3D）**
 > 状态：用户认可，可作为后续 Mirage 阿搭视觉创作的默认风格基线。
 > 建立日期：2026-11-02
+
+> 2026-12-12 核验发现下方 JPEG 预览无法完整解码。暂时仅使用文字规范，待从原始素材重新导出并核验后再使用图片。
+
 > 参考图：[ada-warm-white-tech-3d-v1.1.jpg](../assets/style-references/ada-warm-white-tech-3d-v1.1.jpg)
 
 ## 1. 品牌气质

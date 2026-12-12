@@ -3,6 +3,9 @@
 **Preset ID:** `warm-white-tech-3d`  
 **Version:** 1.1  
 **Status:** 用户认可的默认视觉方向  
+
+> 2026-12-12 核验发现下方 JPEG 预览无法完整解码。暂时仅使用文字规范，待从原始素材重新导出并核验后再使用图片。
+
 **Reference:** [阿搭暖白科技 3D 风格图](../../assets/style-references/ada-warm-white-tech-3d-v1.1.jpg)
 
 ## 适用场景

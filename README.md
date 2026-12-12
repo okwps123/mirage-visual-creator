@@ -22,7 +22,7 @@ Mirage 的 AI 实测与自动化内容视觉资产项目。以「阿搭」河狸
 
 **暖白科技 3D 品牌风格（V1.1）**：暖白背景、淡紫几何渐变、Mirage 橙紫点缀、高质感阿搭 3D 主体、短标题、少量线性图标与充足留白。详细规范见 [references/visual-rules.md](references/visual-rules.md) 和 [风格预设](references/style-presets/warm-white-tech-3d.md)。
 
-![阿搭暖白科技 3D 风格参考](assets/style-references/ada-warm-white-tech-3d-v1.1.jpg)
+> [暖白科技 3D 预览文件](assets/style-references/ada-warm-white-tech-3d-v1.1.jpg)完整解码失败。恢复原图前，请按文字规范构图，不要将该文件作为生成参考或交付素材。
 
 ## Windows 自动同步
 
