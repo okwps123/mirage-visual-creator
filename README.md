@@ -52,3 +52,9 @@ C:\Users\<当前用户>\source\mirage-visual-creator
 ## 当前导入说明
 
 首次仓库引导已上传当前可读取的 Skill 入口文件与同步基础设施。完整 references/ 和 assets/ 需要从 Windows 本地 Skill 源目录同步；具体缺项见 IMPORT_STATUS.md。不要将缺失的源文件当作已经上传。
+
+### 同步前预览
+
+在 Windows 上执行 `.\scripts\auto-sync.ps1 -SourcePath D:\Skill -RepoPath D:\Mirage -Preview`，仅列出待复制的相对路径。核对后去掉 `-Preview` 才会提交并推送到 origin/main。请使用独立、干净的 main 工作副本，先确认 origin 地址和源文件内容。过滤规则无法识别普通文档中写入的隐私信息。
+
+同步跳过相同内容和 Git 忽略的文件，不同步删除操作。存在本地改动时会停止，复制中断后请检查 `git status`，推送失败后用 `git status -sb` 核对未推送提交。运行 `.\scripts\test-sync.ps1` 通过临时本地仓库测试，无需连接 GitHub。

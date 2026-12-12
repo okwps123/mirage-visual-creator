@@ -2,16 +2,29 @@ param(
   [Parameter(Mandatory=$true)][string]$SourcePath,
   [Parameter(Mandatory=$true)][string]$RepoPath,
   [switch]$Watch,
+  [switch]$Preview,
   [int]$DebounceSeconds=8
 )
 $ErrorActionPreference='Stop'
+if($Watch -and $Preview){throw 'Preview is a single run'}
+$SourcePath=(Get-Item -LiteralPath $SourcePath).FullName
+$RepoPath=(Get-Item -LiteralPath $RepoPath).FullName
 $logDir=Join-Path $env:LOCALAPPDATA 'MirageAutoSync'
 $log=Join-Path $logDir 'sync.log'
-New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+if(!$Preview){New-Item -ItemType Directory -Force -Path $logDir | Out-Null}
 function Log([string]$m){Add-Content -LiteralPath $log -Value "$(Get-Date -Format s) $m" -Encoding UTF8}
 function Sync-Once {
   if(!(Test-Path -LiteralPath $SourcePath -PathType Container)){throw "Source folder not found: $SourcePath"}
   if(!(Test-Path -LiteralPath (Join-Path $RepoPath '.git'))){throw "Not a Git repository: $RepoPath"}
+  $src=$SourcePath.TrimEnd('\')+'\'
+  $dst=$RepoPath.TrimEnd('\')+'\'
+  if($src.StartsWith($dst,[StringComparison]::OrdinalIgnoreCase) -or
+     $dst.StartsWith($src,[StringComparison]::OrdinalIgnoreCase)){throw 'Use separate folders'}
+  $branch=& git -C $RepoPath branch --show-current
+  if($LASTEXITCODE -ne 0 -or $branch -ne 'main'){throw 'Expected main branch'}
+  $status=& git -C $RepoPath status --porcelain --untracked-files=normal
+  if($LASTEXITCODE -ne 0 -or $status){throw 'Sync requires a clean working tree and index'}
+  $changed=New-Object 'System.Collections.Generic.List[string]'
   $exclude=@('.git','.github','node_modules','.venv','venv','__pycache__','.cache','secrets','secret','credentials')
   Get-ChildItem -LiteralPath $SourcePath -File -Recurse -Force | ForEach-Object {
     $rel=$_.FullName.Substring($SourcePath.TrimEnd('\','/').Length).TrimStart('\','/')
@@ -19,13 +32,34 @@ function Sync-Once {
     if($parts | Where-Object {$exclude -contains $_}){return}
     if($rel -match '(^|[\\/])\.env($|\.)' -and $rel -notmatch '\.env\.example$'){return}
     if($rel -match '(?i)(token|credential|secret).*\.json$|\.(pem|key|p12|pfx|keystore|jks|kdbx)$'){return}
+    if($_.Attributes -band [IO.FileAttributes]::ReparsePoint){return}
     $dest=Join-Path $RepoPath $rel
+    $cursor=$RepoPath
+    foreach($part in $parts){
+      $cursor=Join-Path $cursor $part
+      if((Test-Path -LiteralPath $cursor) -and
+         ((Get-Item -Force -LiteralPath $cursor).Attributes -band [IO.FileAttributes]::ReparsePoint)){
+        throw "Linked destination: $rel"
+      }
+    }
+    & git -C $RepoPath check-ignore -q -- $rel
+    if($LASTEXITCODE -eq 0){return}
+    if($LASTEXITCODE -ne 1){throw "Cannot check ignore rules: $rel"}
+    if(Test-Path -LiteralPath $dest -PathType Leaf){
+      if((Get-FileHash -LiteralPath $_.FullName).Hash -eq (Get-FileHash -LiteralPath $dest).Hash){return}
+    }
+    $changed.Add($rel)
+    if($Preview){Write-Output $rel;return}
     $dir=Split-Path -Parent $dest
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     Copy-Item -LiteralPath $_.FullName -Destination $dest -Force
   }
-  & git -C $RepoPath add --all
-  if($LASTEXITCODE -ne 0){throw 'git add failed'}
+  if($Preview){return}
+  if(!$changed.Count){Log 'No changes';return}
+  foreach($path in $changed){
+    & git --literal-pathspecs -C $RepoPath add -- $path
+    if($LASTEXITCODE -ne 0){throw "git add failed: $path"}
+  }
   & git -C $RepoPath diff --cached --quiet
   if($LASTEXITCODE -eq 0){Log 'No changes';return}
   if($LASTEXITCODE -ne 1){throw 'git diff failed'}
